@@ -1,0 +1,62 @@
+@model UrunFormu
+@{
+    ViewData["Title"] = "Ürünü Düzenle";
+}
+
+<div class="kart genis-form">
+    <h1>Ürünü Düzenle</h1>
+    <p class="ikincil-metin kucuk-yazi">
+        Ürün adı, açıklaması, başlangıç fiyatı ve açık artırma tarihlerini güncelleyebilirsiniz.
+    </p>
+
+    @if (Model.MevcutEnYuksekTeklif.HasValue)
+    {
+        <div class="uyari uyari-bilgi">
+            Bu ürüne verilmiş en yüksek teklif: <strong>@Bicimlendirme.Fiyat(Model.MevcutEnYuksekTeklif)</strong>.
+            Başlangıç fiyatı bu tutardan küçük kalmalıdır.
+        </div>
+    }
+
+    <form asp-controller="Yonetici" asp-action="UrunDuzenle" method="post">
+        <div asp-validation-summary="ModelOnly" class="uyari uyari-hata"></div>
+
+        <input type="hidden" asp-for="UrunID" />
+
+        <div class="form-alani">
+            <label asp-for="UrunAdi"></label>
+            <input asp-for="UrunAdi" class="girdi" />
+            <span asp-validation-for="UrunAdi" class="dogrulama-hatasi"></span>
+        </div>
+
+        <div class="form-alani">
+            <label asp-for="Aciklama"></label>
+            <textarea asp-for="Aciklama" class="girdi" rows="4"></textarea>
+            <span asp-validation-for="Aciklama" class="dogrulama-hatasi"></span>
+        </div>
+
+        <div class="form-alani">
+            <label asp-for="BaslangicFiyati"></label>
+            <input asp-for="BaslangicFiyati" class="girdi" type="number" step="0.01" min="0.01" />
+            <span asp-validation-for="BaslangicFiyati" class="dogrulama-hatasi"></span>
+        </div>
+
+        <div class="form-alani">
+            <label asp-for="BaslangicTarihi"></label>
+            <input asp-for="BaslangicTarihi" class="girdi" type="datetime-local"
+                   value="@Bicimlendirme.TarihKutusu(Model.BaslangicTarihi)" />
+            <span asp-validation-for="BaslangicTarihi" class="dogrulama-hatasi"></span>
+        </div>
+
+        <div class="form-alani">
+            <label asp-for="BitisTarihi"></label>
+            <input asp-for="BitisTarihi" class="girdi" type="datetime-local"
+                   value="@Bicimlendirme.TarihKutusu(Model.BitisTarihi)" />
+            <span asp-validation-for="BitisTarihi" class="dogrulama-hatasi"></span>
+        </div>
+
+        <div class="dugme-grubu">
+            <button type="submit" class="dugme dugme-birincil">Değişiklikleri Kaydet</button>
+            <a class="dugme dugme-ikincil" asp-controller="Yonetici" asp-action="Index">Vazgeç</a>
+        </div>
+    </form>
+</div>

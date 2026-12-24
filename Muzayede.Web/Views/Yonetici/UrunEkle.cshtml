@@ -1,0 +1,55 @@
+@model UrunFormu
+@{
+    ViewData["Title"] = "Yeni Ürün Ekle";
+}
+
+<div class="kart genis-form">
+    <h1>Yeni Ürün Ekle</h1>
+    <p class="ikincil-metin kucuk-yazi">
+        Eklenen ürün, bitiş tarihine kadar açık artırmada kalır ve teklif kabul eder.
+    </p>
+
+    <form asp-controller="Yonetici" asp-action="UrunEkle" method="post">
+        <div asp-validation-summary="ModelOnly" class="uyari uyari-hata"></div>
+
+        <div class="form-alani">
+            <label asp-for="UrunAdi"></label>
+            <input asp-for="UrunAdi" class="girdi" />
+            <span asp-validation-for="UrunAdi" class="dogrulama-hatasi"></span>
+        </div>
+
+        <div class="form-alani">
+            <label asp-for="Aciklama"></label>
+            <textarea asp-for="Aciklama" class="girdi" rows="4"></textarea>
+            <span asp-validation-for="Aciklama" class="dogrulama-hatasi"></span>
+        </div>
+
+        <div class="form-alani">
+            <label asp-for="BaslangicFiyati"></label>
+            <input asp-for="BaslangicFiyati" class="girdi" type="number" step="0.01" min="0.01" />
+            <span asp-validation-for="BaslangicFiyati" class="dogrulama-hatasi"></span>
+            <p class="kucuk-yazi ikincil-metin" style="margin:8px 0 0">
+                İlk teklif, bu tutardan kesinlikle büyük olmak zorundadır.
+            </p>
+        </div>
+
+        <div class="form-alani">
+            <label asp-for="BaslangicTarihi"></label>
+            <input asp-for="BaslangicTarihi" class="girdi" type="datetime-local"
+                   value="@Bicimlendirme.TarihKutusu(Model.BaslangicTarihi)" />
+            <span asp-validation-for="BaslangicTarihi" class="dogrulama-hatasi"></span>
+        </div>
+
+        <div class="form-alani">
+            <label asp-for="BitisTarihi"></label>
+            <input asp-for="BitisTarihi" class="girdi" type="datetime-local"
+                   value="@Bicimlendirme.TarihKutusu(Model.BitisTarihi)" />
+            <span asp-validation-for="BitisTarihi" class="dogrulama-hatasi"></span>
+        </div>
+
+        <div class="dugme-grubu">
+            <button type="submit" class="dugme dugme-birincil">Ürünü Kaydet</button>
+            <a class="dugme dugme-ikincil" asp-controller="Yonetici" asp-action="Index">Vazgeç</a>
+        </div>
+    </form>
+</div>

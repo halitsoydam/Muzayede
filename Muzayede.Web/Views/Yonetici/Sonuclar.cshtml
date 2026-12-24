@@ -1,0 +1,65 @@
+@model List<Urun>
+@{
+    ViewData["Title"] = "Açık Artırma Sonuçları";
+}
+
+<div class="sayfa-basligi">
+    <div>
+        <h1>Açık Artırma Sonuçları</h1>
+        <p>Kapanan müzayedeler, kazanan kullanıcı ve son teklif tutarı.</p>
+    </div>
+    <a class="dugme dugme-ikincil dugme-kucuk" asp-controller="Yonetici" asp-action="Index">
+        Panele dön
+    </a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="bos-durum">
+        <p>Henüz kapanmış bir açık artırma yok.</p>
+    </div>
+}
+else
+{
+    <div class="tablo-kap">
+        <table class="tablo">
+            <thead>
+                <tr>
+                    <th>Ürün</th>
+                    <th>Başlangıç Fiyatı</th>
+                    <th>Son Teklif</th>
+                    <th>Kazanan Kullanıcı</th>
+                    <th>Bitiş Tarihi</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var urun in Model)
+                {
+                    <tr>
+                        <td>@urun.UrunAdi</td>
+                        <td>@Bicimlendirme.Fiyat(urun.BaslangicFiyati)</td>
+                        <td>@Bicimlendirme.Fiyat(urun.MevcutEnYuksekTeklif)</td>
+                        <td>
+                            @if (urun.KazananKullanici is not null)
+                            {
+                                <span class="etiket etiket-aktif">@urun.KazananKullanici.KullaniciAdi</span>
+                            }
+                            else
+                            {
+                                <span class="etiket">Teklif verilmedi</span>
+                            }
+                        </td>
+                        <td>@Bicimlendirme.Tarih(urun.BitisTarihi)</td>
+                        <td>
+                            <a class="dugme dugme-ikincil dugme-kucuk"
+                               asp-controller="Yonetici" asp-action="Teklifler" asp-route-id="@urun.UrunID">
+                                Teklifler
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

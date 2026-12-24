@@ -1,0 +1,28 @@
+@model Urun
+@{
+    ViewData["Title"] = "Ürünü Sil";
+}
+
+<div class="kart form-karti">
+    <h1>Ürünü Sil</h1>
+
+    <div class="uyari uyari-hata">
+        Bu işlem geri alınamaz. Ürünle birlikte ürüne verilmiş
+        <strong>tüm teklifler</strong> de silinir.
+    </div>
+
+    <ul class="bilgi-listesi">
+        <li><span class="etiket-ad">Ürün</span><span>@Model.UrunAdi</span></li>
+        <li><span class="etiket-ad">Başlangıç fiyatı</span><span>@Bicimlendirme.Fiyat(Model.BaslangicFiyati)</span></li>
+        <li><span class="etiket-ad">En yüksek teklif</span><span>@Bicimlendirme.Fiyat(Model.MevcutEnYuksekTeklif)</span></li>
+        <li><span class="etiket-ad">Bitiş tarihi</span><span>@Bicimlendirme.Tarih(Model.BitisTarihi)</span></li>
+    </ul>
+
+    <form asp-controller="Yonetici" asp-action="SilOnayla" asp-route-id="@Model.UrunID" method="post"
+          style="margin-top:20px">
+        <div class="dugme-grubu">
+            <button type="submit" class="dugme dugme-tehlike">Evet, Sil</button>
+            <a class="dugme dugme-ikincil" asp-controller="Yonetici" asp-action="Index">Vazgeç</a>
+        </div>
+    </form>
+</div>

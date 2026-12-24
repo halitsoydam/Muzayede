@@ -1,0 +1,126 @@
+@model List<MuzayedeListesiSatiri>
+@{
+    ViewData["Title"] = "Yönetici Paneli";
+}
+
+<div class="sayfa-basligi">
+    <div>
+        <h1>Yönetici Paneli</h1>
+        <p>Açık artırmaları buradan yönetebilirsiniz.</p>
+    </div>
+    <div class="dugme-grubu">
+        <a class="dugme dugme-birincil" asp-controller="Yonetici" asp-action="UrunEkle">Yeni Ürün Ekle</a>
+        <a class="dugme dugme-ikincil" asp-controller="Yonetici" asp-action="Sonuclar">Sonuçlar</a>
+    </div>
+</div>
+
+<div class="ozet-kutulari">
+    <div class="ozet-kutusu">
+        <span class="sayi">@ViewBag.AktifSayisi</span>
+        <span class="ad">Devam eden müzayede</span>
+    </div>
+    <div class="ozet-kutusu">
+        <span class="sayi">@ViewBag.SuresiDolanSayisi</span>
+        <span class="ad">Süresi dolan (kapatılmayı bekleyen)</span>
+    </div>
+    <div class="ozet-kutusu">
+        <span class="sayi">@ViewBag.KapaliSayisi</span>
+        <span class="ad">Kapanan müzayede</span>
+    </div>
+    <div class="ozet-kutusu">
+        <span class="sayi">@ViewBag.KullaniciSayisi</span>
+        <span class="ad">Kayıtlı kullanıcı</span>
+    </div>
+    <div class="ozet-kutusu">
+        <span class="sayi">@ViewBag.TeklifSayisi</span>
+        <span class="ad">Verilen teklif</span>
+    </div>
+</div>
+
+<p class="kucuk-yazi ikincil-metin">
+    Süresi dolan açık artırmalar arka plan servisi tarafından otomatik olarak kapatılır.
+    İsterseniz aşağıdaki <strong>Kapat</strong> düğmesiyle elle de kapatabilirsiniz.
+</p>
+
+<section class="bolum">
+    <h2>Ürünler</h2>
+
+    @if (Model.Count == 0)
+    {
+        <div class="bos-durum">
+            <p>Henüz hiç ürün eklenmemiş.</p>
+            <a class="dugme dugme-birincil" asp-controller="Yonetici" asp-action="UrunEkle">İlk Ürünü Ekle</a>
+        </div>
+    }
+    else
+    {
+        <div class="tablo-kap">
+            <table class="tablo">
+                <thead>
+                    <tr>
+                        <th>Ürün</th>
+                        <th>Başlangıç</th>
+                        <th>En Yüksek Teklif</th>
+                        <th>Teklif</th>
+                        <th>Bitiş</th>
+                        <th>Durum</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var satir in Model)
+                    {
+                        var urun = satir.Urun;
+                        var suresiDoldu = urun.Durum == UrunDurumu.Aktif && urun.BitisTarihi <= DateTime.Now;
+
+                        <tr class="@(urun.Durum == UrunDurumu.Kapandi ? "kapali-satir" : "")">
+                            <td>@urun.UrunAdi</td>
+                            <td>@Bicimlendirme.Fiyat(urun.BaslangicFiyati)</td>
+                            <td>@Bicimlendirme.Fiyat(urun.MevcutEnYuksekTeklif)</td>
+                            <td>@satir.TeklifSayisi</td>
+                            <td>@Bicimlendirme.Tarih(urun.BitisTarihi)</td>
+                            <td>
+                                @if (urun.Durum == UrunDurumu.Kapandi)
+                                {
+                                    <span class="etiket etiket-kapali">Kapandı</span>
+                                }
+                                else if (suresiDoldu)
+                                {
+                                    <span class="etiket etiket-vurgu">Süresi doldu</span>
+                                }
+                                else
+                                {
+                                    <span class="etiket etiket-aktif">Açık</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="dugme-grubu">
+                                    <a class="dugme dugme-ikincil dugme-kucuk"
+                                       asp-controller="Yonetici" asp-action="UrunDuzenle" asp-route-id="@urun.UrunID">
+                                        Düzenle
+                                    </a>
+                                    <a class="dugme dugme-ikincil dugme-kucuk"
+                                       asp-controller="Yonetici" asp-action="Teklifler" asp-route-id="@urun.UrunID">
+                                        Teklifler
+                                    </a>
+                                    @if (urun.Durum == UrunDurumu.Aktif)
+                                    {
+                                        <form asp-controller="Yonetici" asp-action="Kapat" asp-route-id="@urun.UrunID"
+                                              method="post" class="satir-ici"
+                                              onsubmit="return confirm('Bu açık artırma kapatılsın mı? Kazanan, en yüksek teklifi veren kullanıcı olur.');">
+                                            <button type="submit" class="dugme dugme-ikincil dugme-kucuk">Kapat</button>
+                                        </form>
+                                    }
+                                    <a class="dugme dugme-tehlike dugme-kucuk"
+                                       asp-controller="Yonetici" asp-action="Sil" asp-route-id="@urun.UrunID">
+                                        Sil
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

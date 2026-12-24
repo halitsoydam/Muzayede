@@ -1,0 +1,76 @@
+@model List<Teklif>
+@{
+    var urun = (Urun)ViewBag.Urun;
+    ViewData["Title"] = "Teklif Geçmişi";
+}
+
+<div class="sayfa-basligi">
+    <div>
+        <h1>@urun.UrunAdi · Teklif Geçmişi</h1>
+        <p>
+            Başlangıç fiyatı @Bicimlendirme.Fiyat(urun.BaslangicFiyati) ·
+            Bitiş @Bicimlendirme.Tarih(urun.BitisTarihi)
+        </p>
+    </div>
+    <a class="dugme dugme-ikincil dugme-kucuk" asp-controller="Yonetici" asp-action="Index">
+        Panele dön
+    </a>
+</div>
+
+<div class="etiket-satiri" style="margin-bottom:16px">
+    @if (urun.Durum == UrunDurumu.Kapandi)
+    {
+        <span class="etiket etiket-kapali">Kapandı</span>
+    }
+    else
+    {
+        <span class="etiket etiket-aktif">Açık</span>
+    }
+    <span class="etiket">@Model.Count teklif</span>
+    @if (urun.KazananKullanici is not null)
+    {
+        <span class="etiket etiket-vurgu">Kazanan: @urun.KazananKullanici.KullaniciAdi</span>
+    }
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="bos-durum">
+        <p>Bu ürüne henüz teklif verilmedi.</p>
+    </div>
+}
+else
+{
+    <div class="tablo-kap">
+        <table class="tablo">
+            <thead>
+                <tr>
+                    <th>Sıra</th>
+                    <th>Kullanıcı</th>
+                    <th>Teklif Tutarı</th>
+                    <th>Tarih</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    var sira = 0;
+                }
+                @foreach (var teklif in Model)
+                {
+                    sira++;
+                    <tr>
+                        <td>@sira</td>
+                        <td>@(teklif.Kullanici?.KullaniciAdi ?? "-")</td>
+                        <td>@Bicimlendirme.Fiyat(teklif.TeklifTutari)</td>
+                        <td>@Bicimlendirme.Tarih(teklif.TeklifTarihi)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <p class="kucuk-yazi ikincil-metin" style="margin-top:12px">
+        Liste en yeni tekliften eskiye sıralanmıştır. Teklif tutarları her zaman artan
+        sırada olmak zorunda olduğu için ilk satırdaki teklif en yüksek tekliftir.
+    </p>
+}
