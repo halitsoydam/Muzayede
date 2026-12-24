@@ -1,0 +1,22 @@
+# Derleme çıktıları
+bin/
+obj/
+*.user
+*.suo
+
+# Visual Studio / Rider ayarları
+.vs/
+.idea/
+
+# Yerel geliştirme veritabanı (SQLite deneme modu)
+*.db
+*.db-shm
+*.db-wal
+
+# Günlük dosyaları
+*.log
+app.pid
+
+# İşletim sistemi dosyaları
+Thumbs.db
+.DS_Store

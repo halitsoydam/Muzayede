@@ -1,0 +1,28 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Muzayede.Web", "Muzayede.Web\Muzayede.Web.csproj", "{B1A7BA0B-5DD8-4A57-A7F2-30000FFE4540}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Muzayede.Tests", "Muzayede.Tests\Muzayede.Tests.csproj", "{3DAC7631-9D21-4F90-B431-EC64DF225F55}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B1A7BA0B-5DD8-4A57-A7F2-30000FFE4540}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B1A7BA0B-5DD8-4A57-A7F2-30000FFE4540}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B1A7BA0B-5DD8-4A57-A7F2-30000FFE4540}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B1A7BA0B-5DD8-4A57-A7F2-30000FFE4540}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3DAC7631-9D21-4F90-B431-EC64DF225F55}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3DAC7631-9D21-4F90-B431-EC64DF225F55}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3DAC7631-9D21-4F90-B431-EC64DF225F55}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3DAC7631-9D21-4F90-B431-EC64DF225F55}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
