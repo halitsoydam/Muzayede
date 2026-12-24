@@ -1,0 +1,47 @@
+@* Liste sayfalarında kullanılan ortak ürün kartı. *@
+@model MuzayedeListesiSatiri
+
+@{
+    var aciklama = Model.Urun.Aciklama;
+    var kisaAciklama = string.IsNullOrWhiteSpace(aciklama)
+        ? null
+        : (aciklama.Length > 90 ? aciklama.Substring(0, 90) + "…" : aciklama);
+}
+
+<article class="urun-karti">
+    <div class="etiket-satiri">
+        @if (Model.Urun.TeklifAlinabilirMi)
+        {
+            <span class="etiket etiket-aktif">Açık</span>
+        }
+        else
+        {
+            <span class="etiket etiket-kapali">Kapandı</span>
+        }
+        <span class="etiket">@Model.TeklifSayisi teklif</span>
+    </div>
+
+    <h3>@Model.Urun.UrunAdi</h3>
+
+    @if (kisaAciklama is not null)
+    {
+        <p class="ikincil-metin kucuk-yazi">@kisaAciklama</p>
+    }
+
+    <div>
+        <span class="ikincil-metin kucuk-yazi">
+            @(Model.Urun.TeklifVarMi ? "Mevcut en yüksek teklif" : "Başlangıç fiyatı")
+        </span>
+        <div class="fiyat">@Bicimlendirme.Fiyat(Model.Urun.GuncelFiyat)</div>
+    </div>
+
+    <div class="kart-alt">
+        <span class="etiket @(Model.Urun.TeklifAlinabilirMi ? "etiket-vurgu" : "etiket-kapali")">
+            @Bicimlendirme.KalanSure(Model.Urun.BitisTarihi)
+        </span>
+        <a class="dugme dugme-ikincil dugme-kucuk"
+           asp-controller="Muzayede" asp-action="Detay" asp-route-id="@Model.Urun.UrunID">
+            Detay
+        </a>
+    </div>
+</article>

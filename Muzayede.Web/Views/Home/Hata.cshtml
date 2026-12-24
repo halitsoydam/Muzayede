@@ -1,0 +1,20 @@
+@{
+    ViewData["Title"] = "Bir sorun oluştu";
+    var kod = ViewBag.Kod as int?;
+}
+
+<div class="kart form-karti orta">
+    <h1>Bir sorun oluştu</h1>
+
+    @if (kod.HasValue)
+    {
+        <p class="ikincil-metin">Hata kodu: @kod</p>
+    }
+
+    <p>
+        İstediğiniz sayfa bulunamadı ya da işlem sırasında beklenmeyen bir hata oluştu.
+        Ana sayfadan devam edebilirsiniz.
+    </p>
+
+    <a class="dugme dugme-birincil" asp-controller="Home" asp-action="Index">Ana Sayfaya Dön</a>
+</div>

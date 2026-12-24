@@ -1,0 +1,186 @@
+@using System.Globalization
+@model UrunDetay
+@{
+    ViewData["Title"] = Model.Urun.UrunAdi;
+
+    var urun = Model.Urun;
+    var teklifAlinabilir = urun.TeklifAlinabilirMi;
+    var girisYapildi = User.Identity?.IsAuthenticated == true;
+
+    // Teklif kutusunun alt sınırı (HTML tarafındaki kolaylık; asıl kontrol sunucudadır).
+    var enAzTeklifMetni = Model.OnerilenTeklif.ToString("0.00", CultureInfo.InvariantCulture);
+}
+
+<div class="sayfa-basligi">
+    <div>
+        <h1>@urun.UrunAdi</h1>
+        <p>
+            @Bicimlendirme.Tarih(urun.BaslangicTarihi) tarihinde başladı ·
+            @Bicimlendirme.Tarih(urun.BitisTarihi) tarihinde bitiyor
+        </p>
+    </div>
+    <a class="dugme dugme-ikincil dugme-kucuk" asp-controller="Muzayede" asp-action="Index">
+        Listeye dön
+    </a>
+</div>
+
+<div class="detay-yerlesim">
+    <div>
+        <section class="kart">
+            <div class="etiket-satiri">
+                @if (teklifAlinabilir)
+                {
+                    <span class="etiket etiket-aktif">Açık</span>
+                }
+                else
+                {
+                    <span class="etiket etiket-kapali">Kapandı</span>
+                }
+                <span class="etiket">@Model.TeklifSayisi teklif</span>
+                <span class="etiket">@Bicimlendirme.KalanSure(urun.BitisTarihi)</span>
+            </div>
+
+            <h2 style="margin-top:18px">Ürün açıklaması</h2>
+            <p class="ikincil-metin">
+                @(string.IsNullOrWhiteSpace(urun.Aciklama) ? "Bu ürün için açıklama girilmemiş." : urun.Aciklama)
+            </p>
+
+            <ul class="bilgi-listesi" style="margin-top:20px">
+                <li>
+                    <span class="etiket-ad">Başlangıç fiyatı</span>
+                    <span>@Bicimlendirme.Fiyat(urun.BaslangicFiyati)</span>
+                </li>
+                <li>
+                    <span class="etiket-ad">@(urun.TeklifVarMi ? "Mevcut en yüksek teklif" : "Henüz teklif verilmedi")</span>
+                    <span>@(urun.TeklifVarMi ? Bicimlendirme.Fiyat(urun.MevcutEnYuksekTeklif) : "-")</span>
+                </li>
+                <li>
+                    <span class="etiket-ad">Durum</span>
+                    <span>@(urun.Durum == UrunDurumu.Kapandi ? "Kapandı" : "Devam ediyor")</span>
+                </li>
+            </ul>
+        </section>
+
+        @if (girisYapildi)
+        {
+            <section class="kart bolum">
+                <h2>Bu ürüne verdiğim teklifler</h2>
+
+                @if (Model.KendiTekliflerim.Count == 0)
+                {
+                    <p class="ikincil-metin kucuk-yazi">Bu ürüne henüz teklif vermediniz.</p>
+                }
+                else
+                {
+                    <div class="tablo-kap">
+                        <table class="tablo">
+                            <thead>
+                                <tr>
+                                    <th>Teklif Tutarı</th>
+                                    <th>Tarih</th>
+                                    <th>Durum</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var teklif in Model.KendiTekliflerim)
+                                {
+                                    var enYuksekMi = urun.MevcutEnYuksekTeklif.HasValue
+                                                     && urun.MevcutEnYuksekTeklif.Value == teklif.TeklifTutari;
+
+                                    <tr>
+                                        <td>@Bicimlendirme.Fiyat(teklif.TeklifTutari)</td>
+                                        <td>@Bicimlendirme.Tarih(teklif.TeklifTarihi)</td>
+                                        <td>
+                                            @if (enYuksekMi)
+                                            {
+                                                <span class="etiket etiket-aktif">En yüksek teklif</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="etiket">Geçildi</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </section>
+        }
+    </div>
+
+    <aside class="kart teklif-paneli">
+        <span class="ikincil-metin kucuk-yazi">
+            @(urun.TeklifVarMi ? "Mevcut en yüksek teklif" : "Başlangıç fiyatı")
+        </span>
+        <p class="buyuk-fiyat">@Bicimlendirme.Fiyat(urun.GuncelFiyat)</p>
+
+        <ul class="bilgi-listesi">
+            <li>
+                <span class="etiket-ad">Bitiş tarihi</span>
+                <span>@Bicimlendirme.Tarih(urun.BitisTarihi)</span>
+            </li>
+            <li>
+                <span class="etiket-ad">Kalan süre</span>
+                <span>@Bicimlendirme.KalanSure(urun.BitisTarihi)</span>
+            </li>
+        </ul>
+
+        @if (!teklifAlinabilir)
+        {
+            <div class="uyari uyari-bilgi" style="margin-top:18px">
+                Bu açık artırma kapanmıştır. Kapanan ürünlere teklif verilemez.
+            </div>
+
+            @if (User.YoneticiMi())
+            {
+                <a class="dugme dugme-ikincil" asp-controller="Yonetici" asp-action="Teklifler" asp-route-id="@urun.UrunID">
+                    Teklif geçmişini gör
+                </a>
+            }
+        }
+        else if (!girisYapildi)
+        {
+            <div class="uyari uyari-bilgi" style="margin-top:18px">
+                Teklif verebilmek için giriş yapmalısınız.
+            </div>
+
+            <div class="dugme-grubu">
+                <a class="dugme dugme-birincil"
+                   asp-controller="Hesap" asp-action="Giris"
+                   asp-route-donusUrl="@Context.Request.Path">
+                    Giriş Yap
+                </a>
+                <a class="dugme dugme-ikincil" asp-controller="Hesap" asp-action="Kayit">Kayıt Ol</a>
+            </div>
+        }
+        else
+        {
+            @* Form alan adları TeklifFormu sınıfıyla eşleşir: UrunID ve Tutar *@
+            <form asp-controller="Muzayede" asp-action="TeklifVer" method="post" style="margin-top:18px">
+                <input type="hidden" name="UrunID" value="@urun.UrunID" />
+
+                <div class="form-alani">
+                    <label for="Tutar">Teklifiniz (TL)</label>
+                    <input id="Tutar" name="Tutar" class="girdi" type="number"
+                           step="0.01" min="@enAzTeklifMetni" value="@enAzTeklifMetni"
+                           required inputmode="decimal" />
+                    <p class="kucuk-yazi ikincil-metin" style="margin:8px 0 0">
+                        Teklifiniz <strong>@Bicimlendirme.Fiyat(Model.OnerilenTeklif)</strong> veya daha yüksek olmalıdır.
+                    </p>
+                </div>
+
+                <button type="submit" class="dugme dugme-birincil">Teklif Ver</button>
+            </form>
+
+            @if (Model.KendiTekliflerim.Count > 0)
+            {
+                <p class="kucuk-yazi ikincil-metin" style="margin-top:14px">
+                    Daha önce bu ürüne teklif verdiniz. Yeni teklifiniz, mevcut en yüksek
+                    tekliften büyük olduğu sürece kabul edilir.
+                </p>
+            }
+        }
+    </aside>
+</div>

@@ -1,0 +1,79 @@
+@model List<KatildigimMuzayede>
+@{
+    ViewData["Title"] = "Katıldığım Açık Artırmalar";
+}
+
+<div class="sayfa-basligi">
+    <div>
+        <h1>Katıldığım Açık Artırmalar</h1>
+        <p>Teklif verdiğiniz tüm müzayedeler ve bu ürünlerdeki durumunuz.</p>
+    </div>
+    <a class="dugme dugme-ikincil dugme-kucuk" asp-controller="Hesabim" asp-action="Tekliflerim">
+        Teklif Geçmişim
+    </a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="bos-durum">
+        <p>Henüz bir açık artırmaya katılmadınız.</p>
+        <a class="dugme dugme-birincil" asp-controller="Muzayede" asp-action="Index">
+            Açık Artırmaları Gör
+        </a>
+    </div>
+}
+else
+{
+    <div class="tablo-kap">
+        <table class="tablo">
+            <thead>
+                <tr>
+                    <th>Ürün</th>
+                    <th>Benim En Yüksek Teklifim</th>
+                    <th>Güncel En Yüksek Teklif</th>
+                    <th>Teklifim</th>
+                    <th>Durum</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var satir in Model)
+                {
+                    <tr class="@(satir.Urun.Durum == UrunDurumu.Kapandi ? "kapali-satir" : "")">
+                        <td>@satir.Urun.UrunAdi</td>
+                        <td>@Bicimlendirme.Fiyat(satir.BenimEnYuksekTeklifim)</td>
+                        <td>@Bicimlendirme.Fiyat(satir.Urun.MevcutEnYuksekTeklif)</td>
+                        <td>@satir.TeklifSayim teklif</td>
+                        <td>
+                            @if (satir.Urun.Durum == UrunDurumu.Kapandi)
+                            {
+                                if (satir.KazananBenimMi)
+                                {
+                                    <span class="etiket etiket-aktif">Kazandınız</span>
+                                }
+                                else
+                                {
+                                    <span class="etiket etiket-kapali">Kapanmış</span>
+                                }
+                            }
+                            else if (satir.EnYuksekTeklifBenimMi)
+                            {
+                                <span class="etiket etiket-aktif">En yüksek teklif sizde</span>
+                            }
+                            else
+                            {
+                                <span class="etiket">Geçildi</span>
+                            }
+                        </td>
+                        <td>
+                            <a class="dugme dugme-ikincil dugme-kucuk"
+                               asp-controller="Muzayede" asp-action="Detay" asp-route-id="@satir.Urun.UrunID">
+                                Detay
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

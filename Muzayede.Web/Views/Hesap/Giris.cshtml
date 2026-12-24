@@ -1,0 +1,45 @@
+@model GirisFormu
+@{
+    ViewData["Title"] = "Giriş Yap";
+    var donusUrl = ViewBag.DonusUrl as string;
+}
+
+<div class="kart form-karti">
+    <h1>Giriş Yap</h1>
+    <p class="ikincil-metin kucuk-yazi">Teklif verebilmek için hesabına giriş yapmalısın.</p>
+
+    <form asp-controller="Hesap" asp-action="Giris" method="post">
+        <div asp-validation-summary="ModelOnly" class="uyari uyari-hata"></div>
+
+        <input type="hidden" name="donusUrl" value="@donusUrl" />
+
+        <div class="form-alani">
+            <label asp-for="Eposta"></label>
+            <input asp-for="Eposta" class="girdi" type="email" autocomplete="email" />
+            <span asp-validation-for="Eposta" class="dogrulama-hatasi"></span>
+        </div>
+
+        <div class="form-alani">
+            <label asp-for="Sifre"></label>
+            <input asp-for="Sifre" class="girdi" autocomplete="current-password" />
+            <span asp-validation-for="Sifre" class="dogrulama-hatasi"></span>
+        </div>
+
+        <div class="form-alani onay-satiri">
+            <input asp-for="BeniHatirla" />
+            <label asp-for="BeniHatirla"></label>
+        </div>
+
+        <button type="submit" class="dugme dugme-birincil">Giriş Yap</button>
+    </form>
+
+    <p class="kucuk-yazi ikincil-metin" style="margin-top:18px">
+        Hesabın yok mu?
+        <a asp-controller="Hesap" asp-action="Kayit">Kayıt ol</a>
+    </p>
+
+    <p class="kucuk-yazi ikincil-metin">
+        Deneme hesapları: <strong>admin@muzayede.local</strong> (yönetici) veya
+        <strong>ayse@ornek.com</strong> — şifre: <strong>123456</strong>
+    </p>
+</div>

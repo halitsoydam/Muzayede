@@ -1,0 +1,46 @@
+@model KayitFormu
+@{
+    ViewData["Title"] = "Kayıt Ol";
+}
+
+<div class="kart form-karti">
+    <h1>Kayıt Ol</h1>
+    <p class="ikincil-metin kucuk-yazi">
+        Hesabın oluşturulduktan sonra açık artırmalara teklif verebilirsin.
+    </p>
+
+    <form asp-controller="Hesap" asp-action="Kayit" method="post">
+        <div asp-validation-summary="ModelOnly" class="uyari uyari-hata"></div>
+
+        <div class="form-alani">
+            <label asp-for="KullaniciAdi"></label>
+            <input asp-for="KullaniciAdi" class="girdi" autocomplete="username" />
+            <span asp-validation-for="KullaniciAdi" class="dogrulama-hatasi"></span>
+        </div>
+
+        <div class="form-alani">
+            <label asp-for="Eposta"></label>
+            <input asp-for="Eposta" class="girdi" type="email" autocomplete="email" />
+            <span asp-validation-for="Eposta" class="dogrulama-hatasi"></span>
+        </div>
+
+        <div class="form-alani">
+            <label asp-for="Sifre"></label>
+            <input asp-for="Sifre" class="girdi" autocomplete="new-password" />
+            <span asp-validation-for="Sifre" class="dogrulama-hatasi"></span>
+        </div>
+
+        <div class="form-alani">
+            <label asp-for="SifreTekrar"></label>
+            <input asp-for="SifreTekrar" class="girdi" autocomplete="new-password" />
+            <span asp-validation-for="SifreTekrar" class="dogrulama-hatasi"></span>
+        </div>
+
+        <button type="submit" class="dugme dugme-birincil">Kayıt Ol</button>
+    </form>
+
+    <p class="kucuk-yazi ikincil-metin form-alt-yazi">
+        Zaten hesabın var mı?
+        <a asp-controller="Hesap" asp-action="Giris">Giriş yap</a>
+    </p>
+</div>

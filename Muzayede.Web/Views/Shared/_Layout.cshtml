@@ -1,0 +1,68 @@
+@{
+    var girisYapildi = User.Identity?.IsAuthenticated == true;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · Müzayede</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="ust-bar">
+        <div class="kapsayici ust-bar-ic">
+            <a class="marka" asp-controller="Home" asp-action="Index">Müzayede</a>
+
+            <nav class="menu">
+                <a asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+                <a asp-controller="Muzayede" asp-action="Index">Açık Artırmalar</a>
+                @if (girisYapildi)
+                {
+                    <a asp-controller="Hesabim" asp-action="Katildiklarim">Katıldıklarım</a>
+                    <a asp-controller="Hesabim" asp-action="Tekliflerim">Teklif Geçmişim</a>
+                    @if (User.YoneticiMi())
+                    {
+                        <a asp-controller="Yonetici" asp-action="Index">Yönetici Paneli</a>
+                    }
+                }
+            </nav>
+
+            <div class="kullanici-alani">
+                @if (girisYapildi)
+                {
+                    <span class="kullanici-adi">@User.KullaniciAdi()</span>
+                    <form asp-controller="Hesap" asp-action="Cikis" method="post" class="satir-ici">
+                        <button type="submit" class="dugme dugme-ikincil dugme-kucuk">Çıkış Yap</button>
+                    </form>
+                }
+                else
+                {
+                    <a class="dugme dugme-ikincil dugme-kucuk" asp-controller="Hesap" asp-action="Giris">Giriş Yap</a>
+                    <a class="dugme dugme-birincil dugme-kucuk" asp-controller="Hesap" asp-action="Kayit">Kayıt Ol</a>
+                }
+            </div>
+        </div>
+    </header>
+
+    <main class="kapsayici ana-icerik">
+        @if (TempData["Basari"] is string basariMesaji)
+        {
+            <div class="uyari uyari-basari">@basariMesaji</div>
+        }
+
+        @if (TempData["Hata"] is string hataMesaji)
+        {
+            <div class="uyari uyari-hata">@hataMesaji</div>
+        }
+
+        @RenderBody()
+    </main>
+
+    <footer class="alt-bilgi">
+        <div class="kapsayici">
+            <p>Müzayede · ASP.NET Core MVC ve Microsoft SQL Server ile geliştirilmiş eğitim projesi</p>
+        </div>
+    </footer>
+</body>
+</html>

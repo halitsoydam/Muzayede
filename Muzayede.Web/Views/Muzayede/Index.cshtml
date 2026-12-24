@@ -1,0 +1,36 @@
+@model List<MuzayedeListesiSatiri>
+@{
+    ViewData["Title"] = "Açık Artırmalar";
+}
+
+<div class="sayfa-basligi">
+    <div>
+        <h1>Açık Artırmalar</h1>
+        <p>Devam eden müzayedeler, bitiş saatine göre sıralanmıştır.</p>
+    </div>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="bos-durum">
+        <p>Şu anda devam eden bir açık artırma bulunmuyor.</p>
+    </div>
+}
+else
+{
+    <div class="kart-listesi">
+        @foreach (var satir in Model)
+        {
+            <partial name="_MuzayedeKarti" model="satir" />
+        }
+    </div>
+}
+
+@if (User.YoneticiMi())
+{
+    <p class="bolum kucuk-yazi">
+        Kapanan müzayedelerin sonuçlarını
+        <a asp-controller="Yonetici" asp-action="Sonuclar">Açık Artırma Sonuçları</a>
+        sayfasından görebilirsiniz.
+    </p>
+}

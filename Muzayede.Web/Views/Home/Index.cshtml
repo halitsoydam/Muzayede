@@ -1,0 +1,79 @@
+@model List<MuzayedeListesiSatiri>
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<section class="kahraman">
+    <h1>Açık artırmada teklifin fark yaratır</h1>
+    <p class="ikincil-metin">
+        Devam eden müzayedeleri incele, ürünleri yakından takip et ve
+        en yüksek teklifi vererek açık artırmayı kazan.
+    </p>
+    <div class="dugme-grubu">
+        <a class="dugme dugme-birincil" asp-controller="Muzayede" asp-action="Index">
+            Açık Artırmaları Gör
+        </a>
+        @if (User.Identity?.IsAuthenticated != true)
+        {
+            <a class="dugme dugme-ikincil" asp-controller="Hesap" asp-action="Kayit">
+                Hesap Oluştur
+            </a>
+        }
+        else
+        {
+            <a class="dugme dugme-ikincil" asp-controller="Hesabim" asp-action="Katildiklarim">
+                Katıldığım Müzayedeler
+            </a>
+        }
+    </div>
+</section>
+
+<section class="bolum">
+    <div class="bolum-basligi">
+        <h2>Devam eden müzayedeler</h2>
+        <a asp-controller="Muzayede" asp-action="Index">Tümünü gör</a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="bos-durum">
+            <p>Şu anda devam eden bir açık artırma bulunmuyor.</p>
+            <p class="kucuk-yazi">Yönetici panelinden yeni ürün ekleyebilirsiniz.</p>
+        </div>
+    }
+    else
+    {
+        <div class="kart-listesi">
+            @foreach (var satir in Model)
+            {
+                <partial name="_MuzayedeKarti" model="satir" />
+            }
+        </div>
+    }
+</section>
+
+<section class="bolum">
+    <h2>Nasıl çalışır?</h2>
+    <div class="kart-listesi">
+        <div class="kart">
+            <h3>1. Kayıt ol</h3>
+            <p class="ikincil-metin kucuk-yazi">
+                Ücretsiz bir hesap oluştur. Teklif verebilmek için giriş yapmış olman gerekir.
+            </p>
+        </div>
+        <div class="kart">
+            <h3>2. Teklif ver</h3>
+            <p class="ikincil-metin kucuk-yazi">
+                Teklifin, mevcut en yüksek tekliften (hiç teklif yoksa başlangıç fiyatından)
+                kesinlikle büyük olmalıdır.
+            </p>
+        </div>
+        <div class="kart">
+            <h3>3. Kazananı bekle</h3>
+            <p class="ikincil-metin kucuk-yazi">
+                Süre bittiğinde açık artırma kapanır ve ürün, en yüksek teklifi veren
+                kullanıcıya kalır.
+            </p>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,84 @@
+@model List<Teklif>
+@{
+    ViewData["Title"] = "Teklif Geçmişim";
+}
+
+<div class="sayfa-basligi">
+    <div>
+        <h1>Teklif Geçmişim</h1>
+        <p>Verdiğiniz tüm teklifler, en yeniden eskiye sıralanmıştır.</p>
+    </div>
+    <a class="dugme dugme-ikincil dugme-kucuk" asp-controller="Hesabim" asp-action="Katildiklarim">
+        Katıldığım Müzayedeler
+    </a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="bos-durum">
+        <p>Henüz hiç teklif vermediniz.</p>
+        <a class="dugme dugme-birincil" asp-controller="Muzayede" asp-action="Index">
+            Açık Artırmaları Gör
+        </a>
+    </div>
+}
+else
+{
+    <div class="tablo-kap">
+        <table class="tablo">
+            <thead>
+                <tr>
+                    <th>Tarih</th>
+                    <th>Ürün</th>
+                    <th>Teklifim</th>
+                    <th>Ürünün Güncel Teklifi</th>
+                    <th>Sonuç</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var teklif in Model)
+                {
+                    var urun = teklif.Urun;
+                    var enYuksekMi = urun is not null
+                                     && urun.MevcutEnYuksekTeklif.HasValue
+                                     && urun.MevcutEnYuksekTeklif.Value == teklif.TeklifTutari;
+
+                    <tr>
+                        <td>@Bicimlendirme.Tarih(teklif.TeklifTarihi)</td>
+                        <td>@(urun?.UrunAdi ?? "-")</td>
+                        <td>@Bicimlendirme.Fiyat(teklif.TeklifTutari)</td>
+                        <td>@Bicimlendirme.Fiyat(urun?.MevcutEnYuksekTeklif)</td>
+                        <td>
+                            @if (urun is null)
+                            {
+                                <span class="etiket">Ürün silinmiş</span>
+                            }
+                            else if (enYuksekMi && urun.Durum == UrunDurumu.Kapandi)
+                            {
+                                <span class="etiket etiket-aktif">Kazandınız</span>
+                            }
+                            else if (enYuksekMi)
+                            {
+                                <span class="etiket etiket-aktif">En yüksek teklif</span>
+                            }
+                            else
+                            {
+                                <span class="etiket">Geçildi</span>
+                            }
+                        </td>
+                        <td>
+                            @if (urun is not null)
+                            {
+                                <a class="dugme dugme-ikincil dugme-kucuk"
+                                   asp-controller="Muzayede" asp-action="Detay" asp-route-id="@urun.UrunID">
+                                    Detay
+                                </a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
